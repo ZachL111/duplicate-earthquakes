@@ -1,0 +1,594 @@
+% Compile twice with pdfLaTeX or once with Tectonic. All references are embedded below.
+% Figure 1 is drawn from data/pairs_by_offset.csv.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+            headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+    pdfauthor={Zachary J. Lewis},
+    pdftitle={Nine Earthquakes Listed Twice, One Year Apart, in the NCEI/WDS Global Significant Earthquake Database},
+    pdfsubject={Duplicate entries in a global earthquake list},
+    pdfkeywords={earthquake catalogue, duplicate entries, NCEI/WDS, historical seismology, data quality}]{hyperref}
+\urlstyle{same}
+\ifdefined\pdfgentounicode
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+\fi
+
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{2.0em}
+\clubpenalty=9000
+\widowpenalty=9000
+\displaywidowpenalty=6000
+\raggedbottom
+
+\theoremstyle{definition}
+\newtheorem{result}{Result}[section]
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\entry}[1]{\href{https://www.ngdc.noaa.gov/hazel/view/hazards/earthquake/event-more-info/#1}{#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\newcommand{\Korce}{Kor\c{c}\"e}
+\setlength{\belowcaptionskip}{4pt}
+
+\makeatletter
+\def\ps@paper{%
+ \def\@oddhead{\normalfont\small\color{ink}\hfil\textsc{Earthquakes listed twice, one year apart}\hfil\llap{\thepage}}%
+ \def\@evenhead{\normalfont\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}%
+ \let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\color{ink}\LARGE\bfseries Nine Earthquakes Listed Twice,\\[3pt]
+  One Year Apart, in the NCEI/WDS\\[3pt]
+  Global Significant Earthquake Database\par}
+  \vspace{1em}
+  {\large Zachary J. Lewis\par}
+  \vspace{.3em}
+  {\small Independent researcher\quad \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+  \vspace{.65em}
+  {\small December 2026\par}
+\end{center}
+
+\begin{abstract}
+The Global Significant Earthquake Database of the U.S. National Centers for
+Environmental Information (NCEI/WDS) lists destructive earthquakes from
+antiquity to the present. We compare the list with itself. Among entries that
+lie within 250~km of each other in consecutive years, 21 pairs carry the same
+month and day, against an average of 3.5 pairs at each of the 200 neighbouring
+offsets in time. Nine of the 21 pairs are one earthquake entered twice, once
+under the right year and once under a wrong one. For six pairs between 1930 and
+1951, the catalogues of the International Seismological Centre and the U.S.
+Geological Survey hold an earthquake at the listed place and time in one of the
+two years only. For three pairs between 1687 and 1856, reports printed at the
+time fix the year. The largest case is the Managua earthquake of 31~March 1931,
+which is also listed under 31~March 1930 with a further 1,000 deaths. Three of
+the nine wrong entries carry a duplicate flag in the detail records of the
+database, without comment. We found no earlier report that any of the other six
+has a wrong year. A verifier recomputes the counts from the data supplied with the
+paper.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+The NCEI/WDS Global Significant Earthquake Database~\cite{ncei} is one of the
+standard lists of destructive earthquakes. It first appeared in print in 1981,
+with earthquakes that caused moderate damage or at least ten deaths, or that
+reached magnitude 7.5~\cite{ganse}. Today it is served online and reused in many
+places, among them the public charts of earthquake deaths by Our World in
+Data~\cite{owid}.
+
+A long list compiled from many regional sources can take in the same event
+twice when two sources disagree about its date. If they disagree by exactly one
+year, the two entries share the place, the month and the day, and they look like
+two earthquakes. Section~\ref{sec:scan} searches the list for such pairs.
+
+\begin{result}\label{res:main}
+Each of the nine entries in the first column of Table~\ref{tab:nine} describes
+the same earthquake as the entry in the fourth column. The year of the first
+entry is wrong and the year of the second is right.
+\end{result}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.2pt}
+\caption{The nine duplicate entries, by date. Entry numbers are the identifiers of the
+database and link to its pages. Deaths are those listed on each entry. Evidence:
+C, instrumental catalogues (Section~\ref{sec:catalogues}); N, newspaper counts
+(Section~\ref{sec:papers}); R, a report printed at the time
+(Section~\ref{sec:reports}).}
+\label{tab:nine}
+\begin{tabular}{@{}rlrrlrll@{}}
+\toprule
+\multicolumn{3}{@{}l}{Wrong entry} & \multicolumn{3}{l}{Right entry} & & \\
+\cmidrule(r){1-3}\cmidrule(lr){4-6}
+Entry & Date & Deaths & Entry & Date & Deaths & Place & Evidence \\
+\midrule
+\entry{1098} & 19 Feb 1687 & --    & \entry{1109} & 19 Feb 1688 & --    & Jamaica             & R \\
+\entry{1804} & 28 Nov 1837 & --    & \entry{6048} & 28 Nov 1836 & --    & Bima, Sumbawa       & R \\
+\entry{1989} & 22 Aug 1855 & --    & \entry{8153} & 22 Aug 1856 & 8     & Algeria             & N \\
+\entry{3405} & 28 Jan 1930 & --    & \entry{3446} & 28 Jan 1931 & 90    & \Korce, Albania     & C, N, R \\
+\entry{3461} & 31 Mar 1930 & 1,000 & \entry{3460} & 31 Mar 1931 & 2,450 & Managua, Nicaragua  & C, N \\
+\entry{3520} & 21 May 1933 & --    & \entry{3489} & 21 May 1932 & 5     & El Salvador         & C, N \\
+\entry{9900} & 12 Dec 1934 & --    & \entry{9232} & 12 Dec 1933 & --    & Rabaul, New Britain & C, R \\
+\entry{3938} & 16 May 1950 & --    & \entry{3972} & 16 May 1951 & --    & Southern Peru       & C \\
+\entry{3949} & 5 Aug 1950  & --    & \entry{3914} & 5 Aug 1949  & 6,000 & Ecuador             & C, N \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Earlier work}
+
+Errors in this list have been reported before. Albini and others~\cite{albini}
+describe earthquakes in Iran doubled through a mix-up of calendars, a false
+earthquake at Bombay in 1618, the Ambon earthquake of 1675 under the year 1674,
+and the Nyalam earthquake of 1833 listed twice. Their work covers large
+earthquakes up to 1903, and a search of its full text finds none of the nine
+entries of Table~\ref{tab:nine}. Daniell and others~\cite{daniell} note erroneous details before
+1980 in the world lists they compare, this one included, without naming any of
+the nine. Utsu's catalogue of damaging earthquakes~\cite{utsu}, which draws on this
+list among others, marks doubtful entries. It calls the date of the Philippine
+entry of 1951 (Section~\ref{sec:catalogues}) possibly erroneous and doubts the magnitude, not the
+date, of both Peru entries. It repeats six of our nine wrong entries without doubting the
+year. Harbi and others~\cite{harbi} state in their abstract that several
+spurious events were removed from the standard listings for north-eastern
+Algeria, the region of entry 1989. We could not read which ones. PAGER-CAT, the composite
+catalogue of the U.S. Geological Survey~\cite{pagercat}, contains none of the six
+wrong entries of 1930 to 1950 and four of the six right ones, and says nothing
+about the difference.
+
+The database itself holds a sign of three of the errors. In its detail records
+the field \code{flagDuplicate} is set for entries 1989, 3461 and 3949. For the last two
+it is set on the right entry as well, so it does not tell which of the two is
+wrong. No comment explains the flag, and all nine entries are still served as
+published. We found no report that any of the other six has a wrong year. People who
+know the seismicity of these regions may well be aware of single cases.
+
+\section{Data}\label{sec:data}
+
+\textbf{The list.} We read all entries dated from the year 1 on from the public
+data service of the database on 24~December 2026, 6,651 in total. Of these,
+5,966 fall in the year 1000 or later and give a month, a day and a position.
+The analysis uses these. We also read the detail records of the pairs tested
+below.
+
+\textbf{Instrumental catalogues.} For 1929 to 1956 we use the event lists of the
+International Seismological Centre (ISC)~\cite{isc} and, from magnitude 5, of the
+U.S. Geological Survey (USGS)~\cite{comcat}, 27,002 events together. The two are not independent:
+most of the USGS events of these years come from the ISC's own reworked
+catalogue. We therefore treat them as one source that reports an earthquake or
+does not.
+
+\textbf{Newspapers.} We count articles in Delpher~\cite{delpher}, the newspaper archive
+of the National Library of the Netherlands, which includes the papers of the
+Dutch East Indies, and in Papers Past, the archive of the National Library of
+New Zealand. A search asks for a word for earthquake together with a place name,
+within a window of dates. The supplied data give the exact queries and the
+number of articles in each of 3,049 windows.
+
+\section{Pairs of entries one year apart}\label{sec:scan}
+
+Take two entries $a$ and $b$ within 250~km of each other, with $b$ dated in the
+calendar year after $a$. Let $s$ be the number of days from the anniversary of
+$a$ to the date of $b$, so that $s=0$ when the two share the month and the day.
+Let $N(s)$ be the number of such pairs in the list. Ordinary pairs of
+earthquakes in the same region have no reason to prefer $s=0$, so $N(0)$ should
+look like its neighbours.
+
+It does not. Over the 200 offsets with $1\le |s|\le 100$ the list holds 693
+pairs, an average of 3.5, and never more than 9 at one offset. At $s=0$ it holds
+21 (Figure~\ref{fig:offsets}). Of these, 7 have their first entry before 1930 and
+14 from 1930 on.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=\textwidth, height=5.4cm,
+  xmin=-102, xmax=102, ymin=0, ymax=23,
+  xtick={-100,-75,-50,-25,0,25,50,75,100}, ytick={0,5,10,15,20},
+  xlabel={Offset $s$ in days}, ylabel={Number of pairs $N(s)$},
+  axis lines=left, axis line style={-, black!60}, tick align=outside,
+  tick style={black!60}, label style={font=\small}, tick label style={font=\footnotesize},
+  ymajorgrids, grid style={black!10}]
+\addplot[ybar, bar width=1.7pt, fill=black!38, draw=none]
+  table[x=offset_days, y=pairs, col sep=comma] {data/pairs_by_offset.csv};
+\addplot[ybar, bar width=1.7pt, fill=ink, draw=none] coordinates {(0,21)};
+\node[anchor=west, font=\footnotesize, text=ink, fill=white, inner sep=2pt] at (axis cs:2.5,20.3) {same month and day, 21 pairs};
+\end{axis}
+\end{tikzpicture}
+\caption{Pairs of entries within 250~km of each other in consecutive years, by
+the number of days between their calendar dates.}
+\label{fig:offsets}
+\end{figure}
+
+The 21 pairs fall into four groups.
+\begin{itemize}
+  \item Nine are the duplicates of Table~\ref{tab:nine}.
+  \item Three are already doubted in the comments of the database: Naples 1626 and Lesina
+    1627, Martinique 1823 and 1824, San Francisco 1854 and 1855.
+  \item Eight are pairs of real earthquakes: Kefalonia 1766 and 1767, for which
+    the European archive of historical earthquakes holds separate studies~\cite{ahead}, and seven
+    pairs after 1955, for which the instrumental catalogues contain both events.
+  \item One is undecided: Philippines, 19~March 1951 and 1952
+    (Section~\ref{sec:catalogues}).
+\end{itemize}
+
+\section{The pairs of 1930 to 1952}\label{sec:catalogues}
+
+Seven of the pairs lie between 1930 and 1952, when seismographs recorded large
+earthquakes all over the world. We say that an entry has a match if the
+instrumental catalogues contain an event within 6~degrees of its position and
+within 2~hours of its time. If the entry gives no hour, the event must fall on the
+same day or on the day before or after. A pair counts as one earthquake if
+exactly one of its entries has a match and if no newspaper of the other year
+reports an earthquake there. We fixed this rule before opening the
+catalogues.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.7pt}
+\caption{Matches in the instrumental catalogues. Times are UTC as listed. The
+number of matching events counts the two catalogues separately, so one
+earthquake usually counts twice.}
+\label{tab:catalogues}
+\begin{tabular}{@{}lrlrrlrr@{}}
+\toprule
+ & \multicolumn{3}{l}{Wrong entry} & \multicolumn{3}{l}{Right entry} & Minutes \\
+\cmidrule(r){2-4}\cmidrule(lr){5-7}
+Place & Entry & Date and time & Matches & Entry & Date and time & Matches & apart \\
+\midrule
+\Korce               & 3405 & 28 Jan 1930, 06:25 & 0 & 3446 & 28 Jan 1931, 05:55 & 2 & 30 \\
+Managua             & 3461 & 31 Mar 1930        & 0 & 3460 & 31 Mar 1931, 16:02 & 2 & --  \\
+El Salvador         & 3520 & 21 May 1933, 10:10 & 0 & 3489 & 21 May 1932, 10:10 & 2 & 0  \\
+Rabaul              & 9900 & 12 Dec 1934, 14:15 & 0 & 9232 & 12 Dec 1933, 14:11 & 2 & 4  \\
+Southern Peru       & 3938 & 16 May 1950, 13:23 & 0 & 3972 & 16 May 1951, 13:23 & 1 & 0  \\
+Ecuador             & 3949 & 5 Aug 1950, 19:08  & 0 & 3914 & 5 Aug 1949, 19:08  & 3 & 0  \\
+\midrule
+Philippines (undecided) & 3968 & 19 Mar 1951    & 1 & 3996 & 19 Mar 1952, 10:57 & 2 & --  \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:catalogues} gives the result. In six pairs the catalogues contain
+an earthquake for one entry and nothing for the other. In three of the six the
+two entries give the same time to the minute, a year apart. Among the 475 other
+pairs of Section~\ref{sec:scan} since 1930 that give two clock times, only 18 have
+times within half an hour of each other. An earthquake listed at the right time but at a wrong
+place is not the explanation either. For four of the five wrong entries that give an
+hour, the catalogues contain no event anywhere on Earth within an hour of it. For
+\Korce{} the nearest is 15,145~km away.
+
+In the Philippine pair both entries have a match, because a small shock was
+recorded nearby on the day before the date of entry 3968. By our rule this pair
+is not a duplicate, and we make no claim about it.
+
+\subsection{How complete the catalogues are}
+
+An entry without a match is evidence only if the catalogues would normally
+contain such an earthquake. We applied the same test to the other 553 entries of
+1930 to 1955. The catalogues contain 475 of them. If the year of every entry is moved by
+one, back or forward, only 3 and 4 still find a match, so matches by accident are
+rare. Many entries took their time and place from the same catalogues, and the
+share of matches is high partly for that reason.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{6pt}
+\caption{Other entries of 1930 to 1955 that the instrumental catalogues do not
+contain, by the detail that the entry gives.}
+\label{tab:complete}
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Kind of entry & Entries & Missing & Wrong entries of this kind \\
+\midrule
+Hour given, magnitude 6.5 or more & 288 & 4  & El Salvador, Southern Peru, Ecuador \\
+Hour given, magnitude below 6.5   & 143 & 14 & \Korce \\
+Hour given, no magnitude          & 63  & 23 & Rabaul \\
+No hour given                     & 59  & 37 & Managua \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:complete} shows what a missing match is worth. For El Salvador, Peru and
+Ecuador it is strong evidence, because entries of this kind are almost always
+found. For \Korce{} it is good evidence. For Rabaul and Managua it proves little by
+itself, and these two rest on the printed sources of the next two sections as
+well.
+
+One check that we had promised before opening the catalogues does not pass. We had
+planned to take the share of missing entries among all others, or among those of
+magnitude 7 or more, as the chance that a real earthquake is missing by accident. The
+catalogues miss 78 of the 553 other entries, and 4 of the 218 of magnitude 7 or more. Among seven
+real earthquakes about one could therefore be missing by accident. The catalogues
+speak for the six pairs as a group, not for each pair alone, and the case for Peru
+rests on them alone.
+
+\subsection{Other separations in time}
+
+As a further control we ran the same search and the same test for pairs of
+entries that lie any other number of days apart. We used every separation from
+31 to 1,530~days except those within five days of a whole number of years, 1,453 in
+all. They contain 373 pairs of nearby entries, 101 of them with a match for one
+entry only. No separation holds more than three pairs, or more than two with a
+match for one entry only. At exactly one year there are seven pairs, six of
+them with one match only. This control was designed after the six cases were
+known. At 1,131 of the separations there is no pair at all, so it could hardly have
+failed. It confirms that pairs on the same calendar day are too many to be a coincidence.
+It does not prove any single case.
+
+Pairs with one match only are not rare in general. Of the 41 pairs of 1930 to 1955
+that miss the same calendar day by 1 to 100 days, 11 are of this kind. In each of
+them, the missing entry lacks an hour or a magnitude, or is weaker than 6.5. In the seven
+same-day pairs after 1955 both earthquakes are in the USGS list from magnitude 4.3,
+and in six of them from magnitude 5.
+
+\section{Newspapers}\label{sec:papers}
+
+A destructive earthquake leaves many newspaper reports in the following weeks.
+Table~\ref{tab:papers} counts the articles after each of the two dates. We read the articles
+that follow the wrong dates. None reports an earthquake at the listed place and
+date.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\caption{Dutch newspaper articles that mention an earthquake together with the
+place, in a window that starts on the listed date. Ordinary windows cover the
+five years before and after the two dates in steps of 21 days, without the four months that
+follow each date. For \Korce{} they cover the five years before the wrong date only. For Algeria
+and Bima they cover ten years on each side, in steps of 30 days, and are shorter than the
+windows after the dates. The last two columns give their median and largest count.}
+\label{tab:papers}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & Window & After the & After the & Ordinary & & \\
+Place & (days) & wrong date & right date & windows & Median & Largest \\
+\midrule
+Managua       & 21  & 3  & 844 & 178 & 1 & 66  \\
+\Korce        & 21  & 4  & 204 & 87  & 3 & 91  \\
+El Salvador   & 21  & 0  & 66  & 178 & 3 & 574 \\
+Ecuador       & 21  & 1  & 437 & 178 & 0 & 18  \\
+Southern Peru & 21  & 63 & 11  & 178 & 0 & 45  \\
+Algeria       & 45  & 2  & 45  & 251 & 1 & 11  \\
+Bima          & 240 & 0  & 1   & 238 & 0 & 8   \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For Managua the count is 844 articles after 31~March 1931 and 3 after
+31~March 1930. The three concern a Greek earthquake and a seismograph in Toronto,
+printed beside news of a revolt in Nicaragua. For \Korce{} the count is 204 against 4.
+The four concern an earthquake on Crete in February 1930. For Ecuador the count is 437 against 1. For El Salvador
+it is 66 against 0. The largest ordinary window there, 574 articles, is the
+Managua disaster of 1931, because the search includes the word Nicaragua. For Algeria the count is 45 after
+22~August 1856 and 2 after 22~August 1855. The two concern a Turkish town and the
+Swiss earthquake of July 1855.
+
+The search is of no use for Peru. Of the 63 articles of May 1950, 61 report the
+Cuzco earthquake of 21~May 1950, a separate and well recorded event. The other two
+concern a Swiss shock and Managua in 1931. The 11 articles of May 1951 do not report
+the shock of 16~May. For Bima the right date itself left a single article, so the silence of
+the other year proves nothing. That case rests on what the article says. The archive
+stopped answering before Rabaul could be searched. The New Zealand papers have 10
+articles on Managua after the right date and none after the wrong one. On the other
+places they hold too few to add anything.
+
+\section{Reports printed at the time}\label{sec:reports}
+
+\textbf{Jamaica, entry 1098.} Hans Sloane lived in Jamaica when the earthquake
+struck. His letter in the Philosophical Transactions~\cite{sloane} dates it to ``Sunday
+the 19th.\ of Febr.\ 1687/8'' at about eight in the morning. In England the year then began on 25~March, so
+this is February 1688 in modern reckoning. The weekday agrees: 19~February was
+a Sunday in 1688 and a Saturday in 1687. Entry 1098 gives 13:00 UTC, which is eight in
+the morning in Jamaica. The list holds this earthquake a third time, as entry
+\entry{6012}, under 1~March 1688.
+
+\textbf{Bima, entry 1804.} The Javasche Courant of Batavia printed the report on
+12~July 1837~\cite{courant}: ``op den 28sten November jl.\ des morgens ten half elf ure,
+te Bima eene hevige aardbeving'', on 28~November last, at half past ten in the
+morning, a violent earthquake at Bima. Eight papers in the
+Netherlands reprinted it between 1 and 4~November 1837. All nine were printed
+before the date of entry 1804, 28~November 1837, so the earthquake belongs to
+1836. The catalogue of Wichmann, as edited by Harris and Major~\cite{wichmann}, has it on
+28~November 1836 and nothing at Bima in 1837.
+
+\textbf{\Korce, entry 3405.} Nowack's report on the Albanian earthquake of November
+1930~\cite{nowack} carries a postscript: while the report was being printed, a strong
+earthquake struck \Korce{} on 28~January at 7:25. The report appeared in 1931, so
+this is January 1931. The time is 6:25 UTC, exactly the time on entry
+3405, and the postscript names villages that also appear in the place name of the
+entry. The postscript gives no year and stands under a title that names 1930,
+which may be how the error arose. This also explains the 30~minutes between the
+two entries.
+
+\textbf{Rabaul, entry 9900.} The comment on the entry quotes the Pacific Islands
+Monthly of January 1934: ``Early on Wednesday morning, December~13, Rabaul was
+visited by a severe tremor.'' A magazine of January 1934 cannot describe
+December 1934. In 1933, 13~December was a Wednesday; in 1934 it was a Thursday. The
+shock came at 12:15 a.m., which is 14:15 UTC on 12~December, the date and time of the entry.
+
+\section{Origin and effect of the errors}\label{sec:effect}
+
+The printed edition of 1981~\cite{ganse} has Managua, \Korce{} and Ecuador under
+the right year only. It has Algeria under the wrong year only. The other five
+pairs are absent under either year. Eight of the nine wrong entries therefore
+entered the list after 1981. Each of the nine cites a single outside source. We have not read these sources, except the magazine text quoted for
+Rabaul, so we cannot say whether a wrong year began in the source or
+during compilation.
+
+The visible effect is on counts. The wrong Managua entry adds 1,000 deaths to
+the year 1930. On 24~December 2026 the chart of Our World in Data~\cite{owid} showed
+1,000 earthquake deaths in Nicaragua in 1930 and 2,450 in 1931, although the
+country had one such disaster. The other eight entries list no deaths. They add
+eight destructive earthquakes to counts by country and by year, four of them with a listed
+magnitude between 5.6 and 7.9.
+
+Double entries are a known feature of the database. The edition of 1981 made several
+entries on purpose when its sources differed, 3,107 for 2,484 earthquakes, and printed
+them one below the other. The documentation of the database~\cite{ncei} warns that events can
+be listed twice when sources use different calendars. The nine cases are of another kind. The public
+list gives no sign that the two entries of a pair are one earthquake.
+
+Removing the nine entries, or marking them in the public list, would correct these
+errors. The right entries need no change of year. Jamaica would still be listed
+twice, as entries 1109 and 6012. The right entry for Peru has a separate problem. It gives magnitude 7.9, while the ISC lists the event at a depth
+of 228~km without a magnitude, and the USGS list from magnitude 5 does not contain it.
+
+\section{Limitations}\label{sec:limits}
+
+\begin{enumerate}
+  \item The case for Bima rests on one newspaper report and its reprints.
+  \item Nowack's postscript and Sloane's split year need the interpretation
+    given above. For \Korce{} the catalogues support it, for Jamaica the weekday
+    does.
+  \item The newspaper half of the rule in Section~\ref{sec:catalogues} is
+    missing for Rabaul, and it says nothing for Peru.
+  \item The rule of Section~\ref{sec:catalogues} was fixed before the
+    catalogues were opened, but the right years were already expected for most of the
+    pairs. The test confirms an expectation. No outside record shows when the rule
+    was written.
+  \item Regional works that we could not read, among them Ambraseys and Adams on
+    Central America and the full text of Harbi and others, may already describe
+    some of these errors.
+  \item This work is one of 23 questions that we examined in public data. The
+    control counts above are not corrected for that number.
+\end{enumerate}
+A station record or a newspaper report of an earthquake on one of the nine wrong
+dates would refute the corresponding case.
+
+\section{Data and code}\label{sec:code}
+
+The folder \code{data/} holds the entries of the list, the detail records, the
+instrumental catalogues, the newspaper counts with their queries, and the texts of
+the Javasche Courant and of Sloane's letter. The program \code{verify.py} needs only
+the Python standard library. It recomputes the numbers of
+Tables~\ref{tab:nine} to~\ref{tab:papers}, the counts of Sections~\ref{sec:scan}
+to~\ref{sec:papers}, and the dates of Section~\ref{sec:reports} from these files and compares
+them with the printed values. Its output is recorded in \code{verification.txt}. The
+numbers of Our World in Data, the remarks on the edition of 1981, and the depth of
+228~km come from the works cited and are not in the data. All material is at
+\href{https://github.com/ZachL111/duplicate-earthquakes}{github.com/ZachL111/duplicate-earthquakes}.
+
+\section*{AI assistance and verification}
+\addcontentsline{toc}{section}{AI assistance and verification}
+
+Zachary J. Lewis is the sole author. The author credits \textbf{Claude Opus 5.6}
+and \textbf{Claude Fable 5.2} (Anthropic) as AI research assistants. AI tools
+carried out the archive searches, wrote the programs, and prepared the manuscript
+under the author's direction. Two further AI sessions checked the work. One repeated the
+catalogue test and the reading of three old texts from the raw files without
+knowing the result. It found the same six entries without a match, and it also took the Philippine pair for
+one earthquake. The other tried to refute the result. Their reports are not in the
+repository. This is a research preprint. It has not been reviewed by a human expert,
+and NCEI has not been contacted.
+
+{\raggedright
+\begin{thebibliography}{16}
+\setlength{\itemsep}{.35em}
+
+\bibitem{ncei}
+National Geophysical Data Center / World Data Service,
+NCEI/WDS Global Significant Earthquake Database,
+NOAA National Centers for Environmental Information,
+\doi{10.7289/V5TD9V7K} (read 24~December 2026).
+
+\bibitem{ganse}
+R.~A.~Ganse and J.~B.~Nelson,
+Catalog of significant earthquakes, 2000~B.C.--1979, including quantitative casualties and damage,
+World Data Center~A for Solid Earth Geophysics, Report SE-27 (1981),
+\href{https://www.ngdc.noaa.gov/hazard/data/publications/Wdcse-27.pdf}{ngdc.noaa.gov}.
+
+\bibitem{owid}
+Our World in Data,
+Deaths from earthquakes,
+\href{https://ourworldindata.org/grapher/earthquake-deaths}{ourworldindata.org/grapher/earthquake-deaths} (read 24~December 2026).
+
+\bibitem{albini}
+P.~Albini, R.~M.~W.~Musson, A.~A.~Gomez Capera, M.~Locati, A.~Rovida, M.~Stucchi, and D.~Vigan\`o,
+Global Historical Earthquake Archive and Catalogue (1000--1903),
+GEM Technical Report 2013-01 (2013),
+\doi{10.13117/GEM.GEGD.TR2013.01}.
+
+\bibitem{daniell}
+J.~E.~Daniell, B.~Khazai, F.~Wenzel, and A.~Vervaeck,
+The CATDAT damaging earthquakes database,
+Nat.\ Hazards Earth Syst.\ Sci.\ \textbf{11} (2011), 2235--2251.
+\doi{10.5194/nhess-11-2235-2011}.
+
+\bibitem{utsu}
+T.~Utsu,
+Catalog of Damaging Earthquakes in the World,
+International Institute of Seismology and Earthquake Engineering,
+\href{https://iisee.kenken.go.jp/utsu/index_eng.html}{iisee.kenken.go.jp/utsu} (read 24~December 2026).
+
+\bibitem{harbi}
+A.~Harbi, D.~Benouar, and H.~Benhallou,
+Re-appraisal of seismicity and seismotectonics in the north-eastern Algeria. Part~I: Review of historical seismicity,
+J.~Seismol.\ \textbf{7} (2003), 115--136.
+\doi{10.1023/A:1021212015935} (abstract read).
+
+\bibitem{pagercat}
+T.~I.~Allen, K.~D.~Marano, P.~S.~Earle, and D.~J.~Wald,
+PAGER-CAT: A composite earthquake catalog for calibrating global fatality models,
+Seismol.\ Res.\ Lett.\ \textbf{80} (2009), 57--62.
+\doi{10.1785/gssrl.80.1.57}.
+
+\bibitem{isc}
+International Seismological Centre,
+On-line Bulletin,
+\doi{10.31905/D808B830} (read 24~December 2026).
+
+\bibitem{comcat}
+U.S. Geological Survey,
+Advanced National Seismic System (ANSS) Comprehensive Catalog,
+\doi{10.5066/F7MS3QZH} (read 24~December 2026).
+
+\bibitem{delpher}
+National Library of the Netherlands,
+Delpher, newspapers,
+\href{https://www.delpher.nl}{delpher.nl} (searched 24~December 2026).
+
+\bibitem{ahead}
+European Archive of Historical Earthquake Data (AHEAD),
+\href{https://www.emidius.eu/AHEAD/}{emidius.eu/AHEAD} (read 24~December 2026).
+
+\bibitem{sloane}
+H.~Sloane,
+A letter from Hans Sloane, with several accounts of the earthquakes in Peru, October the 20th 1687, and at Jamaica, February 19th 1687/8 and June the 7th 1692,
+Philos.\ Trans.\ \textbf{18} (1694), 78--100,
+\href{https://archive.org/details/jstor-102439}{archive.org/details/jstor-102439}.
+
+\bibitem{courant}
+Javasche Courant, Batavia, no.~55, 12~July 1837, page~1,
+\href{https://resolver.kb.nl/resolve?urn=ddd:010500944:mpeg21:a0002}{Delpher, ddd:010500944:mpeg21:a0002}.
+
+\bibitem{wichmann}
+R.~Harris and J.~Major,
+Waves of destruction in the East Indies: the Wichmann catalogue of earthquakes and tsunami in the Indonesian region from 1538 to 1877,
+Geol.\ Soc.\ London Spec.\ Publ.\ \textbf{441} (2017), 9--46.
+\doi{10.1144/SP441.2}.
+
+\bibitem{nowack}
+E.~Nowack,
+Das albanische Erdbeben Ende 1930,
+Geol.\ Rundsch.\ \textbf{22} (1931), 25--28.
+\doi{10.1007/BF01810326}.
+
+\end{thebibliography}
+}
+
+\end{document}

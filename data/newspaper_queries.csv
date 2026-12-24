@@ -1,0 +1,17 @@
+place,archive,query,window_days
+Algeria,Delpher,(aardbeving* or aardschudding* or aardschok*) and (Algiers or Algerie or Algerië or Algerije or Djidjelli or Djidjelly or Philippeville or Bona or Bougie or Constantine),45
+"Bima, Sumbawa",Delpher,(aardbeving* or aardschudding* or aardschok*) and (Bima or Biema or Sumbawa or Soembawa),240
+Ecuador,Delpher,(aardbeving* or aardschok*) and (Ecuador or Ambato or Quito),21
+Ecuador,Papers Past,earthquake AND (Ecuador OR Ambato OR Quito),21
+El Salvador,Delpher,(aardbeving* or aardschok*) and (Salvador or Honduras or Nicaragua),21
+El Salvador,Papers Past,earthquake AND (Salvador OR Honduras OR Nicaragua),21
+"Kefalonia, Greece",Delpher,(aardbeving* or aardbeeving* or aerdbeving* or aerdbeeving* or aardschudding*) and (Cefalonia or Cephalonia or Cefalonie or Cephalonie or Zante or Corfu),150
+"Korce, Albania",Delpher,(aardbeving* or aardschok*) and (Albanie or Albanië or Koritza or Korytza or Koritsa or Kortsja),21
+"Korce, Albania",Papers Past,earthquake AND (Albania OR Koritza OR Korytza OR Koritsa OR Korcha),21
+"Managua, Nicaragua",Delpher,(aardbeving* or aardschok*) and (Managua or Nicaragua),21
+"Managua, Nicaragua",Papers Past,earthquake AND (Managua OR Nicaragua),21
+Philippines,Delpher,(aardbeving* or aardschok*) and (Philippijnen or Filippijnen or Mindanao or Manilla or Manila),21
+Philippines,Papers Past,earthquake AND (Philippines OR Mindanao OR Manila),21
+"Rabaul, New Britain",Papers Past,"earthquake AND (Rabaul OR ""New Britain"" OR ""New Guinea"")",21
+Southern Peru,Delpher,"(aardbeving* or aardschok*) and (Peru or Bolivia or Lima or ""La Paz"")",21
+Southern Peru,Papers Past,earthquake AND (Peru OR Bolivia),21

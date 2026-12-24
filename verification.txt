@@ -1,0 +1,70 @@
+Section 1: the entries of Table 1
+  [PASS] entries 1098 and 1109, dates and deaths: [('1687-02-19', None), ('1688-02-19', None)]
+  [PASS] entries 1804 and 6048, dates and deaths: [('1837-11-28', None), ('1836-11-28', None)]
+  [PASS] entries 1989 and 8153, dates and deaths: [('1855-08-22', None), ('1856-08-22', 8)]
+  [PASS] entries 3405 and 3446, dates and deaths: [('1930-01-28', None), ('1931-01-28', 90)]
+  [PASS] entries 3461 and 3460, dates and deaths: [('1930-03-31', 1000), ('1931-03-31', 2450)]
+  [PASS] entries 3520 and 3489, dates and deaths: [('1933-05-21', None), ('1932-05-21', 5)]
+  [PASS] entries 9900 and 9232, dates and deaths: [('1934-12-12', None), ('1933-12-12', None)]
+  [PASS] entries 3938 and 3972, dates and deaths: [('1950-05-16', None), ('1951-05-16', None)]
+  [PASS] entries 3949 and 3914, dates and deaths: [('1950-08-05', None), ('1949-08-05', 6000)]
+Section 3: pairs of entries one year apart
+  [PASS] entries in the list: 6651
+  [PASS] entries since the year 1000 with a full date and a position: 5966
+  [PASS] pairs that share the month and the day: 21
+  [PASS] pairs at the other 200 offsets, all together: 693
+  [PASS] largest number at any other offset: 9
+  [PASS] same-day pairs before 1930, and from 1930 on: (7, 14)
+  [PASS] Figure 1 shows these counts: True
+  [PASS] groups of same-day pairs: {'already doubted': 3, 'duplicates': 9, 'two earthquakes': 8, 'undecided': 1}
+Section 4: instrumental catalogues
+  [PASS] catalogue events, 1929 to 1956: 27002
+  [PASS] events matching the entries 3405 and 3446 (Table 2): (0, 2)
+  [PASS] events matching the entries 3461 and 3460 (Table 2): (0, 2)
+  [PASS] events matching the entries 3520 and 3489 (Table 2): (0, 2)
+  [PASS] events matching the entries 9900 and 9232 (Table 2): (0, 2)
+  [PASS] events matching the entries 3938 and 3972 (Table 2): (0, 1)
+  [PASS] events matching the entries 3949 and 3914 (Table 2): (0, 3)
+  [PASS] events matching the entries 3968 and 3996 (Table 2): (1, 2)
+  [PASS] minutes between the two clock times (Table 2): {3405: 30, 3520: 0, 9900: 4, 3938: 0, 3949: 0}
+  [PASS] km to the nearest event anywhere within an hour of the wrong entry: {3405: 15145, 3520: None, 9900: None, 3938: None, 3949: None}
+  [PASS] other entries of 1930 to 1955, and those found: (553, 475)
+  [PASS] found if the year is moved back, or on, by one: [3, 4]
+  [PASS] other entries of magnitude 7 or more, and those missing: (218, 4)
+  [PASS] entries with hour, magnitude 6.5 or more, and those missing (Table 3): (288, 4)
+  [PASS] entries with hour, magnitude below 6.5, and those missing (Table 3): (143, 14)
+  [PASS] entries with hour, no magnitude, and those missing (Table 3): (63, 23)
+  [PASS] entries with no hour, and those missing (Table 3): (59, 37)
+  [PASS] other pairs since 1930 with two clock times, and those within 30 minutes: (475, 18)
+  [PASS] pairs of 1930 to 1955 with other offsets, and those with one match only: (41, 11)
+  [PASS] missing entries among them with an hour and magnitude 6.5 or more: 0
+  [PASS] other separations in time, and those without any pair: (1453, 1131)
+  [PASS] pairs at these separations, and those with one match only: (373, 101)
+  [PASS] largest numbers at a single separation: (3, 2)
+  [PASS] same-day pairs after 1955, and both earthquakes found from magnitude 4.3, and from 5: (7, 7, 6)
+Section 5: newspapers
+  [PASS] windows searched: 3049
+  Dutch articles after the wrong date and after the right date, then number,
+  median and largest count of the ordinary windows (Table 4)
+  [PASS] Managua, Nicaragua: (3, 844, 178, 1, 66)
+  [PASS] Korce, Albania: (4, 204, 87, 3, 91)
+  [PASS] El Salvador: (0, 66, 178, 3, 574)
+  [PASS] Ecuador: (1, 437, 178, 0, 18)
+  [PASS] Southern Peru: (63, 11, 178, 0, 45)
+  [PASS] Algeria: (2, 45, 251, 1, 11)
+  [PASS] Bima, Sumbawa: (0, 1, 238, 0, 8)
+  [PASS] New Zealand articles on Managua from 31 March 1930, and from 31 March 1931: [0, 10]
+Section 6: contemporary reports
+  [PASS] Bima, the sentence in the Javasche Courant: True
+  [PASS] Bima, papers with the report, first and last printing: (9, '1837-07-12', '1837-11-04')
+  [PASS] Bima, last printing before the date of the wrong entry: True
+  [PASS] Jamaica, the sentence in Sloane's letter: True
+  [PASS] Jamaica, weekday of 19 February (Julian) in 1687 and 1688: ['Saturday', 'Sunday']
+  [PASS] Rabaul, weekday of 13 December in 1933 and 1934: ['Wednesday', 'Thursday']
+Section 7: flags, deaths and magnitudes
+  [PASS] wrong entries with a duplicate flag: [1989, 3461, 3949]
+  [PASS] right entries with a duplicate flag: [3460, 3914]
+  [PASS] wrong entries served as published: 9
+  [PASS] deaths on the wrong entries, all together: 1000
+  [PASS] magnitudes on the wrong entries: [5.6, 6.8, 6.9, 7.9]
+ALL 61 CHECKS PASSED
